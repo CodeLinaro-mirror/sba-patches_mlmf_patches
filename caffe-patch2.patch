@@ -1,0 +1,73 @@
+From 5bc07fefffde35a1dcbeca81c4c2c71b03127123 Mon Sep 17 00:00:00 2001
+From: Matthew Badin <mbadin@codeaurora.org>
+Date: Tue, 20 Dec 2016 11:22:57 -0800
+Subject: [PATCH] Initial commit to add QSML support to Caffe
+
+---
+ cmake/Modules/FindQSML.cmake | 54 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 cmake/Modules/FindQSML.cmake
+
+diff --git a/cmake/Modules/FindQSML.cmake b/cmake/Modules/FindQSML.cmake
+new file mode 100644
+index 0000000..55529c8
+--- /dev/null
++++ b/cmake/Modules/FindQSML.cmake
+@@ -0,0 +1,54 @@
++# This module finds the Qualcomm Snapdragon Math Libraries (QSML) libraries.
++
++# QSML_VERSION and QSML_DIR passed as command line variables to CMAKE
++
++set(QSML_INCLUDE_DIR)
++set(QSML_LIBRARY)
++
++message(STATUS "Checking for QSML in ${QSML_DIR}")
++
++if(ANDROID)
++  set(SEARCH_PATH NO_CMAKE_FIND_ROOT_PATH)
++  set(QSML_LIB_NAME QSML-${QSML_VERSION})
++else()
++  set(SEARCH_PATH "")
++  set(QSML_LIB_NAME QSML)
++endif()
++
++
++if(ANDROID)
++    find_path(QSML_INCLUDE_DIR
++        NAMES qsml.h
++        PATHS /opt/Qualcomm/QSML-${QSML_VERSION}/android/arm64/lp64/ndk-r11/include/ ${QSML_DIR}/include
++        NO_CMAKE_FIND_ROOT_PATH)
++
++    find_library(QSML_LIBRARY
++        NAMES ${QSML_LIB_NAME}
++        PATHS ${CMAKE_SYSTEM_LIBRARY_PATH} /opt/Qualcomm/QSML-${QSML_VERSION}/android/arm64/lp64/ndk-r11/lib ${QSML_DIR}/lib
++        NO_CMAKE_FIND_ROOT_PATH)
++else()
++# ARM Linux
++    find_path(QSML_INCLUDE_DIR
++        NAMES qsml.h
++        PATHS /opt/Qualcomm/QSML-${QSML_VERSION}/linux/arm64/lp64/gcc-5.4/include ${QSML_DIR}/include
++        NO_CMAKE_FIND_ROOT_PATH)
++
++    find_library(QSML_LIBRARY
++        NAMES ${QSML_LIB_NAME}
++        PATHS ${CMAKE_SYSTEM_LIBRARY_PATH} /opt/Qualcomm/QSML-${QSML_VERSION}/linux/arm64/lp64/gcc-5.4/lib ${QSML_DIR}/lib
++        NO_CMAKE_FIND_ROOT_PATH)
++endif()
++
++message(STATUS "Found QSML_LIBRARY: ${QSML_LIBRARY}")
++
++if(QSML_LIBRARY AND QSML_INCLUDE_DIR)
++  set(QSML_FOUND TRUE)
++else()
++  set(QSML_FOUND FALSE)
++endif()
++
++if(NOT QSML_FOUND AND QSML_FIND_REQUIRED)
++  message(FATAL_ERROR "QSML library not found. Please specify the library location")
++endif()
++
++mark_as_advanced(QSML_INCLUDE_DIR QSML_LIBRARY)
+-- 
+2.7.4
+
