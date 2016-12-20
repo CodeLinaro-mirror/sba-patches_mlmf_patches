@@ -35,23 +35,23 @@ index 0000000..55529c8
 +if(ANDROID)
 +    find_path(QSML_INCLUDE_DIR
 +        NAMES qsml.h
-+        PATHS /opt/Qualcomm/QSML-${QSML_VERSION}/android/arm64/lp64/ndk-r11/include/ ${QSML_DIR}/include
++        PATHS ${QSML_DIR}/include /opt/Qualcomm/QSML-${QSML_VERSION}/android/arm64/lp64/ndk-r11/include/
 +        NO_CMAKE_FIND_ROOT_PATH)
 +
 +    find_library(QSML_LIBRARY
 +        NAMES ${QSML_LIB_NAME}
-+        PATHS ${CMAKE_SYSTEM_LIBRARY_PATH} /opt/Qualcomm/QSML-${QSML_VERSION}/android/arm64/lp64/ndk-r11/lib ${QSML_DIR}/lib
++        PATHS ${CMAKE_SYSTEM_LIBRARY_PATH} ${QSML_DIR}/lib /opt/Qualcomm/QSML-${QSML_VERSION}/android/arm64/lp64/ndk-r11/lib
 +        NO_CMAKE_FIND_ROOT_PATH)
 +else()
 +# ARM Linux
 +    find_path(QSML_INCLUDE_DIR
 +        NAMES qsml.h
-+        PATHS /opt/Qualcomm/QSML-${QSML_VERSION}/linux/arm64/lp64/gcc-5.4/include ${QSML_DIR}/include
++        PATHS ${QSML_DIR}/include /opt/Qualcomm/QSML-${QSML_VERSION}/linux/arm64/lp64/gcc-5.4/include
 +        NO_CMAKE_FIND_ROOT_PATH)
 +
 +    find_library(QSML_LIBRARY
 +        NAMES ${QSML_LIB_NAME}
-+        PATHS ${CMAKE_SYSTEM_LIBRARY_PATH} /opt/Qualcomm/QSML-${QSML_VERSION}/linux/arm64/lp64/gcc-5.4/lib ${QSML_DIR}/lib
++        PATHS ${CMAKE_SYSTEM_LIBRARY_PATH} ${QSML_DIR}/lib /opt/Qualcomm/QSML-${QSML_VERSION}/linux/arm64/lp64/gcc-5.4/lib
 +        NO_CMAKE_FIND_ROOT_PATH)
 +endif()
 +
